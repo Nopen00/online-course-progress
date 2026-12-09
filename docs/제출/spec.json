@@ -1,0 +1,3201 @@
+{
+ "apis": [
+  {
+   "path": "/api/user/auth/login",
+   "tag": "user 인증·내 정보",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "login_id",
+     "type": "string",
+     "required": true,
+     "limits": "최대 길이 50"
+    },
+    {
+     "name": "password",
+     "type": "string",
+     "required": true,
+     "limits": "최대 길이 128"
+    }
+   ],
+   "auth": "없음",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/user/auth/logout",
+   "tag": "user 인증·내 정보",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "없음",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/user/auth/me",
+   "tag": "user 인증·내 정보",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "사용자",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/user/me/update",
+   "tag": "user 인증·내 정보",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "display_name",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "email",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "phone",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/user/me/password",
+   "tag": "user 인증·내 정보",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "current_password",
+     "type": "string",
+     "required": true,
+     "limits": "최대 길이 128"
+    },
+    {
+     "name": "new_password",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "password_confirm",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": [
+    [
+     400,
+     "WRONG_PASSWORD"
+    ]
+   ]
+  },
+  {
+   "path": "/api/user/auth/signup",
+   "tag": "user 인증·내 정보",
+   "status": 201,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "login_id",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "display_name",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "email",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "phone",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "password",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "password_confirm",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "없음",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/admin/auth/login",
+   "tag": "admin 인증·내 정보",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "login_id",
+     "type": "string",
+     "required": true,
+     "limits": "최대 길이 50"
+    },
+    {
+     "name": "password",
+     "type": "string",
+     "required": true,
+     "limits": "최대 길이 128"
+    }
+   ],
+   "auth": "없음",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/admin/auth/logout",
+   "tag": "admin 인증·내 정보",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "없음",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/admin/auth/me",
+   "tag": "admin 인증·내 정보",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "관리자",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/admin/me/update",
+   "tag": "admin 인증·내 정보",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "display_name",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "email",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "phone",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/admin/me/password",
+   "tag": "admin 인증·내 정보",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "current_password",
+     "type": "string",
+     "required": true,
+     "limits": "최대 길이 128"
+    },
+    {
+     "name": "new_password",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "password_confirm",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": null,
+   "errors": [
+    [
+     400,
+     "WRONG_PASSWORD"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/menus/mine",
+   "tag": "관리자 회원 관리",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "관리자",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/admin/members/list",
+   "tag": "관리자 회원 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "page",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 기본 1"
+    },
+    {
+     "name": "size",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 최대 100.0, 기본 20"
+    },
+    {
+     "name": "q",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "role",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "is_active",
+     "type": "boolean (null 허용)",
+     "required": false,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "members/view",
+   "errors": []
+  },
+  {
+   "path": "/api/admin/members/detail",
+   "tag": "관리자 회원 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "members/view",
+   "errors": [
+    [
+     404,
+     "NOT_FOUND"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/members/create",
+   "tag": "관리자 회원 관리",
+   "status": 201,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "login_id",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "display_name",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "email",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "phone",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "password",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "password_confirm",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "members/create",
+   "errors": [
+    [
+     403,
+     "FORBIDDEN"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/members/update",
+   "tag": "관리자 회원 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "display_name",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "email",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "phone",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "members/update",
+   "errors": [
+    [
+     403,
+     "FORBIDDEN"
+    ],
+    [
+     404,
+     "NOT_FOUND"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/members/status",
+   "tag": "관리자 회원 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "is_active",
+     "type": "boolean",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "members/update",
+   "errors": [
+    [
+     403,
+     "FORBIDDEN"
+    ],
+    [
+     404,
+     "NOT_FOUND"
+    ],
+    [
+     409,
+     "LAST_SUPER_ADMIN"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/members/delete",
+   "tag": "관리자 회원 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "members/update",
+   "errors": [
+    [
+     403,
+     "FORBIDDEN"
+    ],
+    [
+     404,
+     "NOT_FOUND"
+    ],
+    [
+     409,
+     "LAST_SUPER_ADMIN"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/members/role",
+   "tag": "관리자 회원 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "role",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "members/update",
+   "errors": [
+    [
+     403,
+     "FORBIDDEN"
+    ],
+    [
+     404,
+     "NOT_FOUND"
+    ],
+    [
+     409,
+     "LAST_SUPER_ADMIN"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/admins",
+   "tag": "관리자 회원 관리",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "관리자",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/admin/menus/list",
+   "tag": "관리자 권한·메뉴 관리",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "관리자",
+   "permission": "permissions/view",
+   "errors": []
+  },
+  {
+   "path": "/api/admin/menus/update",
+   "tag": "관리자 권한·메뉴 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "code",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "limits": "최소 길이 1, 최대 길이 50"
+    },
+    {
+     "name": "sort_order",
+     "type": "integer",
+     "required": true,
+     "limits": "최소 0.0, 최대 999.0"
+    },
+    {
+     "name": "is_active",
+     "type": "boolean",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "permissions/update",
+   "errors": [
+    [
+     400,
+     "INVALID_MENU"
+    ],
+    [
+     403,
+     "FORBIDDEN"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/permissions/list",
+   "tag": "관리자 권한·메뉴 관리",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "관리자",
+   "permission": "permissions/view",
+   "errors": []
+  },
+  {
+   "path": "/api/admin/permissions/set",
+   "tag": "관리자 권한·메뉴 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "role",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "menu_code",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "action",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "granted",
+     "type": "boolean",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "permissions/update",
+   "errors": [
+    [
+     400,
+     "INVALID_ACTION"
+    ],
+    [
+     400,
+     "INVALID_MENU"
+    ],
+    [
+     400,
+     "INVALID_ROLE"
+    ],
+    [
+     403,
+     "FORBIDDEN"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/delegations/list",
+   "tag": "관리자 권한·메뉴 관리",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "관리자",
+   "permission": "permissions/view",
+   "errors": []
+  },
+  {
+   "path": "/api/admin/delegations/save",
+   "tag": "관리자 권한·메뉴 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "grantee_id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "sub_role",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "menu_code",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "action",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "is_valid",
+     "type": "boolean",
+     "required": false,
+     "limits": "기본 True"
+    }
+   ],
+   "auth": "관리자",
+   "permission": "permissions/update",
+   "errors": [
+    [
+     400,
+     "INVALID_ACTION"
+    ],
+    [
+     400,
+     "INVALID_GRANTEE"
+    ],
+    [
+     400,
+     "INVALID_MENU"
+    ],
+    [
+     400,
+     "INVALID_SUB_ROLE"
+    ],
+    [
+     403,
+     "FORBIDDEN"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/permissions/history",
+   "tag": "관리자 권한·메뉴 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "page",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 기본 1"
+    },
+    {
+     "name": "size",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 최대 100.0, 기본 20"
+    }
+   ],
+   "auth": "관리자",
+   "permission": "permissions/view",
+   "errors": []
+  },
+  {
+   "path": "/api/admin/results/preview",
+   "tag": "관리자 전처리 결과 관리",
+   "status": 200,
+   "content_type": "multipart/form-data",
+   "fields": [
+    {
+     "name": "result_type",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "pin_name",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "file",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "results/apply",
+   "errors": [
+    [
+     400,
+     "FILE_TOO_LARGE"
+    ],
+    [
+     400,
+     "INVALID_FILE"
+    ],
+    [
+     400,
+     "INVALID_PIN"
+    ],
+    [
+     400,
+     "INVALID_RESULT_TYPE"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/results/apply",
+   "tag": "관리자 전처리 결과 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "upload_id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "results/apply",
+   "errors": [
+    [
+     400,
+     "UPLOAD_HAS_ERRORS"
+    ],
+    [
+     404,
+     "NOT_FOUND"
+    ],
+    [
+     409,
+     "ALREADY_PROCESSED"
+    ],
+    [
+     409,
+     "CONCURRENT_APPLY"
+    ],
+    [
+     409,
+     "STALE_UPLOAD"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/results/current",
+   "tag": "관리자 전처리 결과 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "page",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 기본 1"
+    },
+    {
+     "name": "size",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 최대 100.0, 기본 20"
+    },
+    {
+     "name": "pin_name",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "category_id",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "course_id",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "results/view",
+   "errors": []
+  },
+  {
+   "path": "/api/admin/results/pins",
+   "tag": "관리자 전처리 결과 관리",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "관리자",
+   "permission": "results/view",
+   "errors": []
+  },
+  {
+   "path": "/api/admin/results/error-uploads",
+   "tag": "관리자 전처리 결과 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "page",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 기본 1"
+    },
+    {
+     "name": "size",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 최대 100.0, 기본 20"
+    }
+   ],
+   "auth": "관리자",
+   "permission": "results/download",
+   "errors": []
+  },
+  {
+   "path": "/api/admin/results/errors-csv",
+   "tag": "관리자 전처리 결과 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "upload_id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "results/download",
+   "errors": [
+    [
+     404,
+     "NOT_FOUND"
+    ]
+   ]
+  },
+  {
+   "path": "/api/user/menus/mine",
+   "tag": "사용자 분석",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "사용자",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/user/meta",
+   "tag": "사용자 분석",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "사용자",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/user/dashboard",
+   "tag": "사용자 분석",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "current_id",
+     "type": "integer (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "category_id",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "course_id",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": [
+    [
+     404,
+     "NOT_FOUND"
+    ]
+   ]
+  },
+  {
+   "path": "/api/user/courses",
+   "tag": "사용자 분석",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "current_id",
+     "type": "integer (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "category_id",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "course_id",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "q",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "sort",
+     "type": "string (course_id / course_name / category_name / enrolled_count / started_count / midpoint_count / completed_count / completion_rate_pct)",
+     "required": false,
+     "limits": "기본 course_id"
+    },
+    {
+     "name": "order",
+     "type": "string (asc / desc)",
+     "required": false,
+     "limits": "기본 asc"
+    },
+    {
+     "name": "page",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 기본 1"
+    },
+    {
+     "name": "size",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 최대 100.0, 기본 20"
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": [
+    [
+     404,
+     "NOT_FOUND"
+    ]
+   ]
+  },
+  {
+   "path": "/api/user/courses/detail",
+   "tag": "사용자 분석",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "current_id",
+     "type": "integer (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "category_id",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "course_id",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": [
+    [
+     404,
+     "NOT_FOUND"
+    ]
+   ]
+  },
+  {
+   "path": "/api/user/compare",
+   "tag": "사용자 분석",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "course_id",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "current_a",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "current_b",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": [
+    [
+     400,
+     "PERIOD_LENGTH_MISMATCH"
+    ],
+    [
+     400,
+     "SAME_PERIOD"
+    ],
+    [
+     404,
+     "NOT_FOUND"
+    ]
+   ]
+  },
+  {
+   "path": "/api/user/dropoff",
+   "tag": "사용자 분석",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "current_id",
+     "type": "integer (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "course_a",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "course_b",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": [
+    [
+     404,
+     "NOT_FOUND"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/raw/search",
+   "tag": "관리자 별도 데이터 관리",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "file",
+     "type": "string (courses / enrollments / events)",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "date_field",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "date_from",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "date_to",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "filters",
+     "type": "object",
+     "required": false,
+     "limits": "기본 {}"
+    },
+    {
+     "name": "page",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 기본 1"
+    },
+    {
+     "name": "size",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 최대 100.0, 기본 20"
+    }
+   ],
+   "auth": "관리자",
+   "permission": "rawdata/view",
+   "errors": [
+    [
+     400,
+     "INVALID_DATE"
+    ],
+    [
+     400,
+     "INVALID_DATE_FIELD"
+    ],
+    [
+     400,
+     "INVALID_FILTER"
+    ],
+    [
+     400,
+     "INVALID_RANGE"
+    ]
+   ]
+  },
+  {
+   "path": "/api/user/requests/create",
+   "tag": "사용자 점검 요청·조회 조건",
+   "status": 201,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "course_id",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "stage",
+     "type": "string (START / MIDPOINT / COMPLETE)",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "reason",
+     "type": "string",
+     "required": true,
+     "limits": "최소 길이 1, 최대 길이 1000"
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": [
+    [
+     400,
+     "INVALID_COURSE"
+    ]
+   ]
+  },
+  {
+   "path": "/api/user/requests/list",
+   "tag": "사용자 점검 요청·조회 조건",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "page",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 기본 1"
+    },
+    {
+     "name": "size",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 최대 100.0, 기본 20"
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/user/requests/detail",
+   "tag": "사용자 점검 요청·조회 조건",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": [
+    [
+     404,
+     "NOT_FOUND"
+    ]
+   ]
+  },
+  {
+   "path": "/api/user/requests/update",
+   "tag": "사용자 점검 요청·조회 조건",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "version",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "stage",
+     "type": "string (START / MIDPOINT / COMPLETE)",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "reason",
+     "type": "string",
+     "required": true,
+     "limits": "최소 길이 1, 최대 길이 1000"
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": [
+    [
+     404,
+     "NOT_FOUND"
+    ],
+    [
+     409,
+     "NOT_EDITABLE"
+    ]
+   ]
+  },
+  {
+   "path": "/api/user/requests/cancel",
+   "tag": "사용자 점검 요청·조회 조건",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "version",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": [
+    [
+     404,
+     "NOT_FOUND"
+    ],
+    [
+     409,
+     "NOT_EDITABLE"
+    ]
+   ]
+  },
+  {
+   "path": "/api/user/filters/list",
+   "tag": "사용자 점검 요청·조회 조건",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "사용자",
+   "permission": null,
+   "errors": []
+  },
+  {
+   "path": "/api/user/filters/save",
+   "tag": "사용자 점검 요청·조회 조건",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "name",
+     "type": "string",
+     "required": true,
+     "limits": "최소 길이 1, 최대 길이 50"
+    },
+    {
+     "name": "conditions",
+     "type": "object",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": [
+    [
+     400,
+     "INVALID_FILTER"
+    ]
+   ]
+  },
+  {
+   "path": "/api/user/filters/delete",
+   "tag": "사용자 점검 요청·조회 조건",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "사용자",
+   "permission": null,
+   "errors": [
+    [
+     404,
+     "NOT_FOUND"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/actions/list",
+   "tag": "관리자 조치 요청·운영 메모",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "page",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 기본 1"
+    },
+    {
+     "name": "size",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 최대 100.0, 기본 20"
+    },
+    {
+     "name": "status",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "course_id",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "actions/view",
+   "errors": []
+  },
+  {
+   "path": "/api/admin/actions/transition",
+   "tag": "관리자 조치 요청·운영 메모",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "version",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "to",
+     "type": "string (접수 / 검토 중 / 완료 / 보류)",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "reason",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "actions/update",
+   "errors": [
+    [
+     400,
+     "REASON_REQUIRED"
+    ],
+    [
+     404,
+     "NOT_FOUND"
+    ],
+    [
+     409,
+     "INVALID_TRANSITION"
+    ],
+    [
+     409,
+     "VERSION_CONFLICT"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/memos/list",
+   "tag": "관리자 조치 요청·운영 메모",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "page",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 기본 1"
+    },
+    {
+     "name": "size",
+     "type": "integer",
+     "required": false,
+     "limits": "최소 1.0, 최대 100.0, 기본 20"
+    },
+    {
+     "name": "course_id",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    },
+    {
+     "name": "status",
+     "type": "string (null 허용)",
+     "required": false,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "memos/view",
+   "errors": []
+  },
+  {
+   "path": "/api/admin/memos/create",
+   "tag": "관리자 조치 요청·운영 메모",
+   "status": 201,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "course_id",
+     "type": "string",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "stage",
+     "type": "string (START / MIDPOINT / COMPLETE)",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "content",
+     "type": "string",
+     "required": true,
+     "limits": "최소 길이 1, 최대 길이 2000"
+    },
+    {
+     "name": "assignee_id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "status",
+     "type": "string (접수 / 진행 중 / 완료)",
+     "required": false,
+     "limits": "기본 접수"
+    }
+   ],
+   "auth": "관리자",
+   "permission": "memos/create",
+   "errors": [
+    [
+     400,
+     "INVALID_ASSIGNEE"
+    ],
+    [
+     400,
+     "INVALID_COURSE"
+    ]
+   ]
+  },
+  {
+   "path": "/api/admin/memos/update",
+   "tag": "관리자 조치 요청·운영 메모",
+   "status": 200,
+   "content_type": "application/json",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "content",
+     "type": "string",
+     "required": true,
+     "limits": "최소 길이 1, 최대 길이 2000"
+    },
+    {
+     "name": "assignee_id",
+     "type": "integer",
+     "required": true,
+     "limits": ""
+    },
+    {
+     "name": "status",
+     "type": "string (접수 / 진행 중 / 완료)",
+     "required": true,
+     "limits": ""
+    }
+   ],
+   "auth": "관리자",
+   "permission": "memos/update",
+   "errors": [
+    [
+     400,
+     "INVALID_ASSIGNEE"
+    ],
+    [
+     404,
+     "NOT_FOUND"
+    ]
+   ]
+  },
+  {
+   "path": "/api/health",
+   "tag": "공통",
+   "status": 200,
+   "content_type": null,
+   "fields": [],
+   "auth": "없음",
+   "permission": null,
+   "errors": []
+  }
+ ],
+ "tables": [
+  {
+   "db": "edu_app",
+   "name": "menus",
+   "columns": [
+    {
+     "name": "code",
+     "type": "VARCHAR(30)",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR(50)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "side",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "sort_order",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "is_active",
+     "type": "BOOLEAN",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_app",
+   "name": "users",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "login_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": true,
+     "index": false
+    },
+    {
+     "name": "display_name",
+     "type": "VARCHAR(50)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "email",
+     "type": "VARCHAR(254)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "email_key",
+     "type": "VARCHAR(254)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": true,
+     "index": false
+    },
+    {
+     "name": "phone",
+     "type": "VARCHAR(11)",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "password",
+     "type": "VARCHAR(128)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "role",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "is_active",
+     "type": "BOOLEAN",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "signup_source",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "created_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "deleted_at",
+     "type": "DATETIME",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_app",
+   "name": "auth_tokens",
+   "columns": [
+    {
+     "name": "token",
+     "type": "VARCHAR(64)",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "user_id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "users.id",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "kind",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "side",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "created_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "expires_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "revoked_at",
+     "type": "DATETIME",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_app",
+   "name": "delegations",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "grantee_id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "users.id",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "sub_role",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "menu_code",
+     "type": "VARCHAR(30)",
+     "nullable": false,
+     "pk": false,
+     "fk": "menus.code",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "action",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "is_valid",
+     "type": "BOOLEAN",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "created_by",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "users.id",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "created_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": [
+    [
+     "grantee_id",
+     "sub_role",
+     "menu_code",
+     "action"
+    ]
+   ]
+  },
+  {
+   "db": "edu_app",
+   "name": "inspection_requests",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "user_id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "users.id",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "course_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "stage",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "reason",
+     "type": "VARCHAR(1000)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "handler_id",
+     "type": "INTEGER",
+     "nullable": true,
+     "pk": false,
+     "fk": "users.id",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "handled_at",
+     "type": "DATETIME",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "handle_reason",
+     "type": "VARCHAR(1000)",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "version",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "created_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_app",
+   "name": "member_history",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "target_id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "users.id",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "actor_id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "users.id",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "action",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "detail",
+     "type": "VARCHAR(255)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_app",
+   "name": "memos",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "course_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "stage",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "content",
+     "type": "TEXT",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "assignee_id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "users.id",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "created_by",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "users.id",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "created_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "updated_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_app",
+   "name": "permission_history",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "target",
+     "type": "VARCHAR(60)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "menu_code",
+     "type": "VARCHAR(30)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "action",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "change",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "changed_by",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "users.id",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "changed_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_app",
+   "name": "role_permissions",
+   "columns": [
+    {
+     "name": "role",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "menu_code",
+     "type": "VARCHAR(30)",
+     "nullable": false,
+     "pk": true,
+     "fk": "menus.code",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "action",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_app",
+   "name": "saved_filters",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "user_id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "users.id",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "name",
+     "type": "VARCHAR(50)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "conditions",
+     "type": "JSON",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "created_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": [
+    [
+     "user_id",
+     "name"
+    ]
+   ]
+  },
+  {
+   "db": "edu_app",
+   "name": "uploads",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "result_type",
+     "type": "VARCHAR(30)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "pin_name",
+     "type": "VARCHAR(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "file_name",
+     "type": "VARCHAR(255)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "stored_path",
+     "type": "VARCHAR(500)",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "status",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "period_start",
+     "type": "DATETIME",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "period_end",
+     "type": "DATETIME",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "as_of_at",
+     "type": "DATETIME",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "row_count",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "content_key",
+     "type": "VARCHAR(64)",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "uploaded_by",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "users.id",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "uploaded_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "applied_at",
+     "type": "DATETIME",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_app",
+   "name": "current_results",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "pin_name",
+     "type": "VARCHAR(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "result_type",
+     "type": "VARCHAR(30)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "period_start",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "period_end",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "upload_id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "uploads.id",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "file_name",
+     "type": "VARCHAR(255)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "uploaded_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": [
+    [
+     "pin_name",
+     "result_type",
+     "period_start",
+     "period_end"
+    ]
+   ]
+  },
+  {
+   "db": "edu_app",
+   "name": "upload_errors",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "upload_id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "uploads.id",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "row_no",
+     "type": "INTEGER",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "field",
+     "type": "VARCHAR(50)",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "reason",
+     "type": "VARCHAR(255)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_app",
+   "name": "progress_rows",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "current_id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "current_results.id",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "period_start",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "period_end",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "as_of_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "category_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "category_name",
+     "type": "VARCHAR(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "course_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "course_name",
+     "type": "VARCHAR(200)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "enrolled_count",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "started_count",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "midpoint_count",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "completed_count",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "completion_rate_pct",
+     "type": "NUMERIC(5, 2)",
+     "nullable": true,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": [
+    [
+     "current_id",
+     "course_id"
+    ]
+   ]
+  },
+  {
+   "db": "edu_raw",
+   "name": "raw_courses",
+   "columns": [
+    {
+     "name": "course_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "course_name",
+     "type": "VARCHAR(200)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "category_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "category_name",
+     "type": "VARCHAR(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "required_stages",
+     "type": "VARCHAR(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "row_no",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "loaded_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_raw",
+   "name": "raw_enrollments",
+   "columns": [
+    {
+     "name": "enrollment_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "learner_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "course_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "enrolled_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "row_no",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "loaded_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_raw",
+   "name": "raw_learning_event_updates",
+   "columns": [
+    {
+     "name": "event_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "enrollment_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "stage",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "event_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "updated_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "row_no",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "loaded_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_raw",
+   "name": "raw_learning_events",
+   "columns": [
+    {
+     "name": "event_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "enrollment_id",
+     "type": "VARCHAR(20)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "stage",
+     "type": "VARCHAR(10)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "event_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "updated_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "row_no",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "loaded_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": true
+    }
+   ],
+   "unique_together": []
+  },
+  {
+   "db": "edu_raw",
+   "name": "raw_load_errors",
+   "columns": [
+    {
+     "name": "id",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": true,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "source_file",
+     "type": "VARCHAR(100)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "row_no",
+     "type": "INTEGER",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "reason",
+     "type": "VARCHAR(255)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "raw_line",
+     "type": "VARCHAR(1000)",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    },
+    {
+     "name": "loaded_at",
+     "type": "DATETIME",
+     "nullable": false,
+     "pk": false,
+     "fk": "",
+     "unique": false,
+     "index": false
+    }
+   ],
+   "unique_together": []
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+source_file,row,event_id,field,reason
+learning_events.csv,2,LE000001,updated_at,같은 수정 시각에 값 충돌
+learning_events.csv,40006,LE000001,updated_at,같은 수정 시각에 값 충돌
+learning_events.csv,40002,LE-ERR-001,enrollment_id,미등록 등록 ID
+learning_events.csv,40003,LE-ERR-002,event_at,등록 전 이벤트
+learning_events.csv,40004,LE-ERR-003,stage,잘못된 단계 값
+learning_events.csv,40005,LE-ERR-004,stage,MIDPOINT 이전의 COMPLETE (단계 순서 오류)

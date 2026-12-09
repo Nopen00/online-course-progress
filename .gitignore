@@ -1,0 +1,37 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# 업로드 임시·저장 파일
+backend/uploads/
+
+# 기타
+*.zip
+.DS_Store
+
+# Office 잠금 파일
+~$*
+
+# ECC 설치 파일 (재설치 명령은 docs/04 5절)
+.claude/*
+!.claude/settings.json
+
+# 과제 제공 원문 자료 (공개 저장소에 넣지 않음, 로컬에만 보관)
+data/*.pptx
+data/*.png
+data/*.md
+data/*.txt
+docs/*_답변.docx
+# 면접 대비 개인 메모
+docs/12_*
